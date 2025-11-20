@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator Sederhana</title>
+
+<style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #1e1e1e;
+    }
+
+    .calculator {
+      width: 320px;
+      background: #3a3a3a;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0px 0px 20px rgba(0,0,0,0.6);
+    }
+
+    .display {
+      width: 100%;
+      height: 70px;
+      background: white;
+      border-radius: 5px;
+      margin-bottom: 15px;
+      text-align: right;
+      padding: 10px;
+      font-size: 32px;
+      overflow-x: auto;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-gap: 10px;
+    }
+
+    button {
+      padding: 18px;
+      font-size: 22px;
+      border: none;
+      border-radius: 5px;
+      background: #505050;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #6b6b6b;
+    }
+
+    button.operator {
+      background: #ff9500;
+    }
+
+    button.operator:hover {
+      background: #e08600;
+    }
+
+    button.equal {
+      background: #28a745;
+      grid-column: span 2;
+    }
+
+    button.equal:hover {
+      background: #1e7e34;
+    }
+
+    button.clear {
+      background: #d9534f;
+    }
+
+    button.clear:hover {
+      background: #c12e2a;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="calculator">
+
+    <div class="display" id="display">0</div>
+
+    <div class="buttons">
+
+        <button onclick="clearDisplay()" class="clear">C</button>
+        <button onclick="insert('(')">(</button>
+        <button onclick="insert(')')">)</button>
+        <button onclick="insert('/')" class="operator">/</button>
+
+        <button onclick="insert('7')">7</button>
+        <button onclick="insert('8')">8</button>
+        <button onclick="insert('9')">9</button>
+        <button onclick="insert('')" class="operator"></button>
+
+        <button onclick="insert('4')">4</button>
+        <button onclick="insert('5')">5</button>
+        <button onclick="insert('6')">6</button>
+        <button onclick="insert('-')" class="operator">-</button>
+
+        <button onclick="insert('1')">1</button>
+        <button onclick="insert('2')">2</button>
+        <button onclick="insert('3')">3</button>
+        <button onclick="insert('+')" class="operator">+</button>
+
+        <button onclick="insert('0')">0</button>
+        <button onclick="insert('.')">.</button>
+        <button onclick="calculate()" class="equal">=</button>
+
+    </div>
+</div>
+
+<script>
+    let display = document.getElementById("display");
+
+    function insert(num) {
+        if (display.innerHTML === "0") {
+            display.innerHTML = num;
+        } else {
+            display.innerHTML += num;
+        }
+    }
+
+    function clearDisplay() {
+        display.innerHTML = "0";
+    }
+
+    function calculate() {
+        try {
+            display.innerHTML = eval(display.innerHTML);
+        } catch (e) {
+            display.innerHTML = "Error";
+        }
+    }
+</script>
+
+</body>
+</html>
